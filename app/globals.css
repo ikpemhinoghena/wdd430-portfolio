@@ -17,7 +17,23 @@ body {
   color: var(--foreground);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 2px solid #1e40af;
   outline-offset: 4px;
+}
+
+.form-input {
+  @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-3 text-base;
+}
+
+.primary-button {
+  @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-800 px-5 py-3 font-medium text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60;
+}
+
+.secondary-button {
+  @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-stone-300 bg-white px-4 py-2 font-medium hover:bg-stone-100 disabled:cursor-wait disabled:opacity-60;
 }

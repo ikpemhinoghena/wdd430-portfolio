@@ -38,3 +38,15 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Live Website
 
 https://wdd430-portfolio-tan.vercel.app/
+
+## Owner authentication
+
+Public portfolio and products routes remain accessible to everyone. Project management lives under `/dashboard`, with create, edit, and delete Server Actions independently checking the current database owner. Auth.js v5 uses Credentials, bcrypt password hashes, and eight-hour JWT sessions. There is no registration endpoint.
+
+Keep a pooled `POSTGRES_URL` and a random `AUTH_SECRET` in the ignored `.env.local`. For local production-server checks, set `AUTH_TRUST_HOST=true` only in that local file. Vercel supplies its trusted deployment host automatically. Configure `AUTH_SECRET` and the existing database connection for each deployment environment before deployment.
+
+Run `npm run setup:owner` in an interactive terminal to choose the owner's name, email, and password. In PowerShell with script execution disabled, use `npm.cmd run setup:owner`. Password entry is hidden. The command requires at least 12 characters and at most 72 UTF-8 bytes, stores only a bcrypt hash, and never replaces an existing owner. `sql/owner.sql` adds a single-row `portfolio_owner` table without modifying existing projects. The same database supplies the owner identity in every environment connected to it.
+
+Sign in at `/login`, manage projects at `/dashboard/projects`, and use Sign Out to return to the home page. Public project details are available at `/projects/[id]`.
+
+Run `npm test`, `npm run lint`, `npx next typegen`, `npx tsc --noEmit`, and `npm run build` to verify the implementation. The automated authentication tests cover safe identity fields, login validation, redirect handling, owner-only mutations, input validation, parameterized SQL, and cache revalidation without modifying the database.

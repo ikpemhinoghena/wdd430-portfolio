@@ -2,7 +2,8 @@
 import SkillCard from "@/components/SkillCard";
 
 export const metadata: Metadata = {
-  title: "About | Ikpemhinoghena Etiuzale",
+  title: "About",
+  description: "Meet Ikpemhinoghena Etiuzale and explore the React, TypeScript, and Next.js skills practiced in this WDD 430 portfolio.",
 };
 
 export default function About() {

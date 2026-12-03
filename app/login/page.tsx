@@ -1,4 +1,11 @@
 import { LoginForm } from "@/components/login-form";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sign In",
+  description: "Sign in to manage portfolio projects as the authorized owner.",
+  robots: { index: false, follow: false },
+};
 
 export default function LoginPage() {
   return (

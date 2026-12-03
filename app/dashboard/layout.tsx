@@ -1,7 +1,17 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireOwnerPage } from "@/lib/owner-session";
 import { SignOutButton } from "@/components/sign-out-button";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Dashboard",
+    template: "%s | Developer Portfolio",
+  },
+  description: "Manage portfolio projects in the owner's private dashboard.",
+  robots: { index: false, follow: false },
+};
 
 async function OwnerNavigation() {
   const session = await requireOwnerPage();

@@ -1,5 +1,11 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import DatabaseProjects from "@/components/DatabaseProjects";
+
+export const metadata: Metadata = {
+  title: "School Projects",
+  description: "Explore Ikpemhinoghena Etiuzale's school projects in web development and database design.",
+};
 
 export default function SchoolProjectsPage() {
   return (

@@ -15,8 +15,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ikpemhinoghena Etiuzale | Developer Portfolio",
+  title: {
+    default: "Ikpemhinoghena Etiuzale | Developer Portfolio",
+    template: "%s | Developer Portfolio",
+  },
   description: "The developer portfolio of Ikpemhinoghena Etiuzale, featuring selected web projects and a Next.js learning journey.",
+  metadataBase: new URL("https://wdd430-portfolio-tan.vercel.app"),
+  openGraph: {
+    type: "website",
+    siteName: "Ikpemhinoghena Etiuzale | Developer Portfolio",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

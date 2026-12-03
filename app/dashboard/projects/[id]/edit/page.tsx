@@ -1,8 +1,13 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireOwnerPage } from "@/lib/owner-session";
 import { getProjectById } from "@/lib/projects-db";
 import { ProjectForm } from "@/components/project-form";
+
+export const metadata: Metadata = {
+  title: "Edit Project",
+};
 
 async function EditProject({ params }: PageProps<"/dashboard/projects/[id]/edit">) {
   await requireOwnerPage();

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireOwnerPage } from "@/lib/owner-session";
 import { fetchProjectResults } from "@/lib/projects-db";
@@ -8,6 +9,10 @@ import Pagination from "@/components/Pagination";
 import SearchSkeleton from "@/components/SearchSkeleton";
 import SearchEmptyState from "@/components/SearchEmptyState";
 import { DeleteProjectButton } from "@/components/delete-project-button";
+
+export const metadata: Metadata = {
+  title: "Manage Projects",
+};
 
 async function ManagedProjects({ searchParams }: PageProps<"/dashboard/projects">) {
   await requireOwnerPage();

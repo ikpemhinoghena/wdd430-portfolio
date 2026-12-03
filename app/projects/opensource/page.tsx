@@ -1,4 +1,10 @@
 import DatabaseProjects from "@/components/DatabaseProjects";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Open Source",
+  description: "Browse Ikpemhinoghena Etiuzale's open source projects and contributions.",
+};
 
 export default function OpenSourceProjectsPage() {
   return (

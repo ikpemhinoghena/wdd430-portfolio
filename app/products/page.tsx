@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import ProjectSearch from "@/components/ProjectSearch";
 import ProductFilters from "@/components/ProductFilters";
@@ -6,6 +7,11 @@ import Pagination from "@/components/Pagination";
 import SearchEmptyState from "@/components/SearchEmptyState";
 import SearchSkeleton from "@/components/SearchSkeleton";
 import { normalizeProductFilters, productCategories, searchProducts } from "@/lib/products";
+
+export const metadata: Metadata = {
+  title: "Products",
+  description: "Try a Next.js product search, category filtering, price filtering, and pagination demonstration with sample products and USD prices.",
+};
 
 async function ProductResults({ searchParams }: PageProps<"/products">) {
   await connection();

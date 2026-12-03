@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import ProjectSearch from "@/components/ProjectSearch";
 import ProjectList from "@/components/ProjectList";
@@ -8,6 +9,11 @@ import SearchEmptyState from "@/components/SearchEmptyState";
 import SearchSkeleton from "@/components/SearchSkeleton";
 import { normalizePage, normalizeQuery } from "@/lib/project-search";
 import type { SearchParameters } from "@/types/search";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Explore and search Ikpemhinoghena Etiuzale's school and open source projects by title, description, or technology.",
+};
 
 async function ProjectResults({ query, page }: SearchParameters & { page: number }) {
   const results = await fetchProjectResults({ query }, page);

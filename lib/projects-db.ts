@@ -1,4 +1,5 @@
 import { sql } from "@vercel/postgres";
+import { cache } from "react";
 import { normalizePage, normalizeQuery, PROJECTS_PER_PAGE } from "./project-search";
 import type { SearchParameters, SearchResults } from "@/types/search";
 
@@ -43,10 +44,10 @@ export async function getProjects(type?: string | null): Promise<Project[]> {
   return rows.map(toProject);
 }
 
-export async function getProjectById(id: number): Promise<Project | null> {
+export const getProjectById = cache(async (id: number): Promise<Project | null> => {
   const { rows } = await sql<ProjectRow>`SELECT id, title, description, type, technologies, link FROM projects WHERE id = ${id}`;
   return rows[0] ? toProject(rows[0]) : null;
-}
+});
 
 function searchPattern(query: string): string {
   return `%${normalizeQuery(query).replace(/[\\%_]/g, "\\$&")}%`;
